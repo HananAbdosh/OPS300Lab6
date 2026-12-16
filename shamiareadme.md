@@ -1,35 +1,41 @@
-That error is because you used the **IP address**. WinRM will not use default authentication against an IP unless the host is in TrustedHosts or you use HTTPS.
+**The remote session worked.** Look at the prompt:
 
-Use the hostname instead, which lets it use Kerberos:
-
-```powershell
-Enter-PSSession -ComputerName CLIENT01
+```
+[CLIENT01]: PS C:\Users\Administrator\Documents>
 ```
 
-No `-Credential` needed either, because you are already logged in as `spr320\Administrator` on DC01.
+That is the proof for figure 17. The only problem now is the module.
 
-The prompt should change to `[CLIENT01]: PS ...`.
+## Why it failed
 
-## If the hostname also fails
+`powershell-yaml` was installed with `-Scope CurrentUser` while logged in as `client01\labuser`. The remote session runs as `spr320\Administrator`, so it looks in a different module folder and cannot see it.
 
-Then add the host to the trusted list and retry with the IP:
+## Fix inside the same session
 
 ```powershell
-Set-Item WSMan:\localhost\Client\TrustedHosts -Value "192.168.56.11" -Force
+Install-Module powershell-yaml -Scope AllUsers -Force -AllowClobber
 ```
 
-```powershell
-Enter-PSSession -ComputerName 192.168.56.11 -Credential spr320\Administrator
-```
-
-Once the `[CLIENT01]:` prompt appears, run.
+Then:
 
 ```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force
 Import-Module "C:\AtomicRedTeam\invoke-atomicredteam\Invoke-AtomicRedTeam.psd1" -Force
+```
+
+```powershell
 Invoke-AtomicTest T1218.010 -TestNumbers 3
 ```
 
-> **SCREENSHOT — figure 17 — `fig17_remote_execution`**
+`-Scope AllUsers` puts it where every account on CLIENT01 can load it, including the one the remote session uses.
 
-Then `Exit-PSSession`.
+> **SCREENSHOT — figure 17 — `fig17_remote_execution`** — needs the `[CLIENT01]:` prompt, the successful import, and the test running all in one frame.
+
+## If Install-Module complains
+
+About an untrusted repository, run this first in the session then repeat:
+
+```powershell
+Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+```
+
+Tell me what happens and then we go to VECTR.
