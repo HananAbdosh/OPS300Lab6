@@ -1,23 +1,25 @@
-Four Logged. Fifth now.
+Last one.
 
-## Test case 5
+## Test case 6
 
 `CAMPAIGN ACTIONS` → **New Test Case**
 
 ```
-Name          : T1201 Password Policy Discovery
-Description   : Runs net accounts to list the local password policy, including lockout
-                threshold, password length and history.
+Name          : T1105 Certutil Download
+Description   : Certutil download using urlcache, attempts to download a file from a
+                remote URL. Blocked by Windows Defender with access denied.
 Organizations : SRA
-Technique     : T1201
-Phase         : Discovery
+Technique     : T1105
+Phase         : Command and Control
 ```
 
-Save, then set:
+Save, then in the test case:
 
-1. Red Team → Attack Success **✓**
-2. Blue Team → + Tools → **Sysmon** → Apply → Defense Outcome **Logged**
+1. Red Team → **Attack Success**, click the **✗** this time, not the tick
+2. Blue Team → + Tools → **Sysmon** → Apply → Defense Outcome **Blocked**
 3. **TEST CASE COMPLETE**
 4. Save
 
-Then the last one is T1105, where the outcome is Blocked.
+The outcome pill should read **Blocked**, which is the honest result since Defender stopped the download.
+
+Once it is in, the campaign table is complete with five Logged and one Blocked. Then we take the campaign screenshot again and write the report.
