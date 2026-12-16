@@ -1,49 +1,39 @@
-Not yet. Four of the five worked; T1105 certutil was blocked by Defender with the same "Access is denied" error. That is a good result to write up.
+No, retake it. That is not the remote execution screenshot.
 
-> **SCREENSHOT — figures 11 to 16** ✅ all six
+Look at the prompt: `PS C:\Users\Administrator>`. That is still **DC01**. And the `whoami` output says `spr320\administrator`. Also `Import-Module C:\AtomicRedTeam\...` failed, which confirms you are on DC01 because the module path does not exist there. The commands ran locally on the domain controller, not on CLIENT01.
 
-| Test | Result |
-|---|---|
-| T1036.003-7 Masquerading | exit 0 ✅ |
-| T1053.005-1 Scheduled Task | exit 0, both tasks created ✅ |
-| T1547.001-1 Reg Key Run | exit 0 ✅ |
-| T1201-6 Password policy | exit 0, pulled the policy ✅ |
-| T1105-7 certutil download | Access denied, Defender blocked ❌ |
-
-## Two things left
-
-### Remote execution — required for the mark
-
-Do this on **DC01**, elevated PowerShell, as `spr320\Administrator`.
+## Correct procedure on DC01
 
 ```powershell
-Enter-PSSession -ComputerName 192.168.56.11
+Enter-PSSession -ComputerName 192.168.56.11 -Credential spr320\Administrator
 ```
 
-If it asks for credentials, use the domain Administrator. The prompt should change to `[CLIENT01]: PS ...`, which proves you are now driving CLIENT01 from DC01.
+After that the prompt must change to:
 
-Then inside that session:
+```
+[CLIENT01]: PS C:\Users\Administrator\Documents>
+```
+
+If it does not show `[CLIENT01]:`, the session did not start. Tell me the error instead of continuing.
+
+Then inside the session:
 
 ```powershell
 Set-ExecutionPolicy Bypass -Scope Process -Force
+```
+
+```powershell
 Import-Module "C:\AtomicRedTeam\invoke-atomicredteam\Invoke-AtomicRedTeam.psd1" -Force
-Invoke-AtomicTest T1033 -TestNumbers 1
 ```
 
-> **SCREENSHOT — figure 17 — `fig17_remote_execution`** — the `[CLIENT01]:` prompt, the module import, and the test running. That one screenshot proves remote execution.
-
-Then type `Exit-PSSession` to come back to DC01.
-
-### VECTR — required for the mark
-
-On **Ubuntu**, first show me the port:
-
-```bash
-docker ps --format '{{.Names}}\t{{.Ports}}'
+```powershell
+Invoke-AtomicTest T1218.010 -TestNumbers 3
 ```
 
-Then in the Ubuntu browser open VECTR and log in. If you do not know the password, tell me and I will give you the reset like before.
+I picked T1218.010 test 3 because we already know it works on CLIENT01. Use it rather than T1033, which failed on a missing `computers.txt` file.
 
-Once you are in, we create the campaign and log these eight atomics.
+> **SCREENSHOT — figure 17 — `fig17_remote_execution`** — the `[CLIENT01]:` prompt, the successful import, and the test running.
 
-Tell me when the remote session works and send the Ubuntu port output.
+Then `Exit-PSSession`.
+
+The important thing is the prompt prefix. Without `[CLIENT01]:` it is not remote.
