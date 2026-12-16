@@ -1,35 +1,54 @@
-**Yes. That is figure 17.**
+She already has VECTR with an assignment 3 assessment, so for Lab 6 we make a separate one and keep them apart.
 
-> **SCREENSHOT — figure 17 — `fig17_remote_execution`** ✅
+## Step 1 — create the Lab 6 assessment
 
-It shows `[CLIENT01]:` at the prompt, the module import succeeding, and T1218.010 test 3 running with exit code 0. That is the whole remote execution requirement.
+In that Testing menu, click **`+ Add an Assessment`** at the bottom left.
 
-Type `Exit-PSSession` to come back to DC01, then we do the last part.
-
-## VECTR on Ubuntu
-
-Open the browser on Ubuntu and try:
+The template dialog will appear. Click **customize** rather than any industry template, then fill in:
 
 ```
-https://sravectr.internal:8081/vectr/
+Name        : SPR320 Lab 6 - Attack Emulation
+Description : Atomic Red Team local and remote testing on CLIENT01 in the
+              spr320.test domain. Techniques executed with Invoke-AtomicRedTeam
+              and recorded for Lab 6.
 ```
 
-A certificate warning will appear, click through it. If it loads, log in. If the page does not load, run this on Ubuntu and send it to me:
+Leave the template empty and leave every campaign checkbox unticked. Then Create.
 
-```bash
-docker ps --format '{{.Names}}\t{{.Ports}}'
+> **SCREENSHOT — figure 18 — `fig18_vectr_assessment`**
+
+## Step 2 — create the campaign
+
+Open the Testing menu, select the new assessment, then click **`+ Add a Campaign`**.
+
+```
+Name        : Atomic Red Team Testing
+Description : Six Atomic Red Team techniques run on CLIENT01, covering defence
+              evasion, persistence, discovery and command and control. One test
+              was blocked by Windows Defender.
 ```
 
-## If you do not know the VECTR login
+Leave the pre-built variant list unticked. Save.
 
-Then on Ubuntu:
+> **SCREENSHOT — figure 19 — `fig19_vectr_campaign`**
 
-```bash
-docker exec vectr-vectr-postgres-1 psql -U vectr -d vectr -c "select username, email from auth.app_user;"
-```
+## Step 3 — add the six test cases
 
-That shows the account. If the table is not found, run `\dt *.*` rather than guessing. Send me the username and I will give you the one line password reset.
+Inside the campaign, use `CAMPAIGN ACTIONS` then `New Test Case`, the same way as before. Add these six:
 
-## What happens once you are in
+| Name | Technique | Phase | Outcome |
+|---|---|---|---|
+| T1218.010 Regsvr32 | T1218.010 | Defense Evasion | Logged |
+| T1036.003 Masquerading | T1036.003 | Defense Evasion | Logged |
+| T1053.005 Scheduled Task | T1053.005 | Persistence | Logged |
+| T1547.001 Registry Run Key | T1547.001 | Persistence | Logged |
+| T1201 Password Policy Discovery | T1201 | Discovery | Logged |
+| T1105 Certutil Download | T1105 | Command and Control | Blocked |
 
-Create a new assessment and a campaign named something like `Discovery to Persistence`, then add the tests you ran as test cases with outcome Logged. That is the same as the Lab 6 requirement, and it is one of the two pieces left before the write up.
+Untick TBD and tick the outcome shown, then Save each time.
+
+For T1105 pick **Blocked**, because Defender stopped it. That is worth recording, it is not a failure.
+
+> **SCREENSHOT — figure 20 — `fig20_vectr_test_cases`**
+
+Tell me when the six are in and we write the report.
