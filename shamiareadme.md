@@ -1,28 +1,23 @@
-Test case 2. Same flow as before.
+Both show Logged now. Yes, let us do the third.
 
-## Create it
+## Test case 3
 
-`CAMPAIGN ACTIONS` → **New Test Case**, then fill:
+`CAMPAIGN ACTIONS` → **New Test Case**
 
 ```
-Name          : T1036.003 Masquerading
-Description   : Rename System Utilities test 7, copies a Windows executable and renames
-                it as another Windows executable so the process looks legitimate.
+Name          : T1053.005 Scheduled Task
+Description   : Scheduled Task Startup Script, creates two scheduled tasks that run
+                cmd.exe at logon and at startup to establish persistence.
 Organizations : SRA
-Technique     : T1036.003
-Phase         : Defense Evasion
+Technique     : T1053.005
+Phase         : Persistence
 ```
 
-Save.
+Save, then open it and set:
 
-## Then set the outcome
+1. Red Team → Attack Success **✓**
+2. Blue Team → + Tools → **Sysmon** → Apply → Defense Outcome **Logged**
+3. **TEST CASE COMPLETE** on
+4. Save
 
-Open the test case and do the same three things:
-
-1. **Red Team** section, click the green **✓** under Attack Success
-2. **Blue Team** section, **+ Tools**, tick **Sysmon**, Apply, then set its Defense Outcome to **Logged**
-3. Toggle **TEST CASE COMPLETE**
-
-Then save.
-
-Tell me once it shows Logged and we do the third one.
+Then the fourth is T1547.001 Registry Run Key.
