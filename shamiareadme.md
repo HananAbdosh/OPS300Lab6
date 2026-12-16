@@ -1,41 +1,35 @@
-**The remote session worked.** Look at the prompt:
+**Yes. That is figure 17.**
+
+> **SCREENSHOT — figure 17 — `fig17_remote_execution`** ✅
+
+It shows `[CLIENT01]:` at the prompt, the module import succeeding, and T1218.010 test 3 running with exit code 0. That is the whole remote execution requirement.
+
+Type `Exit-PSSession` to come back to DC01, then we do the last part.
+
+## VECTR on Ubuntu
+
+Open the browser on Ubuntu and try:
 
 ```
-[CLIENT01]: PS C:\Users\Administrator\Documents>
+https://sravectr.internal:8081/vectr/
 ```
 
-That is the proof for figure 17. The only problem now is the module.
+A certificate warning will appear, click through it. If it loads, log in. If the page does not load, run this on Ubuntu and send it to me:
 
-## Why it failed
-
-`powershell-yaml` was installed with `-Scope CurrentUser` while logged in as `client01\labuser`. The remote session runs as `spr320\Administrator`, so it looks in a different module folder and cannot see it.
-
-## Fix inside the same session
-
-```powershell
-Install-Module powershell-yaml -Scope AllUsers -Force -AllowClobber
+```bash
+docker ps --format '{{.Names}}\t{{.Ports}}'
 ```
 
-Then:
+## If you do not know the VECTR login
 
-```powershell
-Import-Module "C:\AtomicRedTeam\invoke-atomicredteam\Invoke-AtomicRedTeam.psd1" -Force
+Then on Ubuntu:
+
+```bash
+docker exec vectr-vectr-postgres-1 psql -U vectr -d vectr -c "select username, email from auth.app_user;"
 ```
 
-```powershell
-Invoke-AtomicTest T1218.010 -TestNumbers 3
-```
+That shows the account. If the table is not found, run `\dt *.*` rather than guessing. Send me the username and I will give you the one line password reset.
 
-`-Scope AllUsers` puts it where every account on CLIENT01 can load it, including the one the remote session uses.
+## What happens once you are in
 
-> **SCREENSHOT — figure 17 — `fig17_remote_execution`** — needs the `[CLIENT01]:` prompt, the successful import, and the test running all in one frame.
-
-## If Install-Module complains
-
-About an untrusted repository, run this first in the session then repeat:
-
-```powershell
-Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
-```
-
-Tell me what happens and then we go to VECTR.
+Create a new assessment and a campaign named something like `Discovery to Persistence`, then add the tests you ran as test cases with outcome Logged. That is the same as the Lab 6 requirement, and it is one of the two pieces left before the write up.
