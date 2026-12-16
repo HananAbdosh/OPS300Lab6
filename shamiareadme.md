@@ -1,16 +1,16 @@
-Three in, all Logged. Fourth now.
+Four Logged. Fifth now.
 
-## Test case 4
+## Test case 5
 
 `CAMPAIGN ACTIONS` → **New Test Case**
 
 ```
-Name          : T1547.001 Registry Run Key
-Description   : Reg Key Run, adds an Atomic Red Team entry to the HKCU Run key so it
-                executes at user logon.
+Name          : T1201 Password Policy Discovery
+Description   : Runs net accounts to list the local password policy, including lockout
+                threshold, password length and history.
 Organizations : SRA
-Technique     : T1547.001
-Phase         : Persistence
+Technique     : T1201
+Phase         : Discovery
 ```
 
 Save, then set:
@@ -20,4 +20,4 @@ Save, then set:
 3. **TEST CASE COMPLETE**
 4. Save
 
-Then 5 is T1201 Discovery, and 6 is T1105 with Blocked.
+Then the last one is T1105, where the outcome is Blocked.
