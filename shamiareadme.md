@@ -1,23 +1,23 @@
-Both show Logged now. Yes, let us do the third.
+Three in, all Logged. Fourth now.
 
-## Test case 3
+## Test case 4
 
 `CAMPAIGN ACTIONS` → **New Test Case**
 
 ```
-Name          : T1053.005 Scheduled Task
-Description   : Scheduled Task Startup Script, creates two scheduled tasks that run
-                cmd.exe at logon and at startup to establish persistence.
+Name          : T1547.001 Registry Run Key
+Description   : Reg Key Run, adds an Atomic Red Team entry to the HKCU Run key so it
+                executes at user logon.
 Organizations : SRA
-Technique     : T1053.005
+Technique     : T1547.001
 Phase         : Persistence
 ```
 
-Save, then open it and set:
+Save, then set:
 
 1. Red Team → Attack Success **✓**
 2. Blue Team → + Tools → **Sysmon** → Apply → Defense Outcome **Logged**
-3. **TEST CASE COMPLETE** on
+3. **TEST CASE COMPLETE**
 4. Save
 
-Then the fourth is T1547.001 Registry Run Key.
+Then 5 is T1201 Discovery, and 6 is T1105 with Blocked.
